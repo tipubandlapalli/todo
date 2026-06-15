@@ -1,4 +1,5 @@
 venv/
 pydantic/
 .env
-todos.db 
+todos.db
+src/__pycache__
