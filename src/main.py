@@ -7,6 +7,12 @@ from src.routes import auth, todos
 
 app = FastAPI()
 
+
+@app.get("/")
+def home():
+    return {"message": "Todo API is running"}
+
+
 models.Base.metadata.create_all(bind=engine)
 
 app.include_router(auth.router)

@@ -12,11 +12,6 @@ router = APIRouter(tags=["todos"])
 db_connection = Annotated[Session, Depends(get_db)]
 
 
-@router.get("/")
-def home():
-    return {"message": "Todo API is running"}
-
-
 @router.get("/todos")
 def get_all_todos(db: db_connection):
     return db.query(Todos).all()
